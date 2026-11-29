@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c2d12" />
+  <title>வைகானஸ ஸந்த்யாவந்தனம்</title>
+  <style>
+    :root {
+      --bg: #fdfaf5;
+      --surface: #ffffff;
+      --surface-alt: #f7f1e6;
+      --surface-mantra: #fffdf9;
+      --text: #1c1917;
+      --text-muted: #57534e;
+      --accent: #9a3412;
+      --accent-soft: #ffedd5;
+      --gold: #b45309;
+      --border: #e7dec8;
+      --ring-track: #eadfce;
+      --font-size: 18px;
+      --radius: 14px;
+      --shadow: 0 2px 10px rgba(28, 25, 23, 0.05);
+    }
+
+    body[data-theme="sepia"] {
+      --bg: #f4ead5;
+      --surface: #fbf5e8;
+      --surface-alt: #eadbc0;
+      --surface-mantra: #fffbf2;
+      --text: #241b12;
+      --text-muted: #645341;
+      --accent: #8c2d19;
+      --accent-soft: #f6dcc4;
+      --gold: #9a4a06;
+      --border: #d8c3a0;
+      --ring-track: #dcc5a1;
+      --shadow: 0 2px 10px rgba(36, 27, 18, 0.06);
+    }
+
+    body[data-theme="dark"] {
+      --bg: #090807;
+      --surface: #14110f;
+      --surface-alt: #1d1815;
+      --surface-mantra: #171310;
+      --text: #f5efe6;
+      --text-muted: #b5a999;
+      --accent: #f59e0b;
+      --accent-soft: #291c0d;
+      --gold: #fbbf24;
+      --border: #2c241d;
+      --ring-track: #2b221a;
+      --shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans Tamil", "Latha", "Tamil Sangam MN", sans-serif;
+      font-size: var(--font-size);
+      line-height: 1.55;
+      min-height: 100vh;
+    }
+
+    button, input, select {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 0.85em;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    button.primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    body[data-theme="dark"] button.primary {
+      color: #120d07;
+    }
+
+    button.active-pill {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    /* Header */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .topbar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-weight: 700;
+      font-size: 0.98em;
+      color: var(--accent);
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sandhya-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .sandhya-tab {
+      padding: 6px 8px;
+      text-align: center;
+      font-size: 0.84em;
+      border-radius: 9px;
+      background: var(--surface-alt);
+    }
+
+    .sandhya-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    body[data-theme="dark"] .sandhya-tab.active {
+      color: #120d07;
+    }
+
+    /* Horizontal Step Strip */
+    .step-strip {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding: 6px 12px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+
+    .step-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .step-chip {
+      flex: 0 0 auto;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.78em;
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .step-chip.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: var(--accent);
+      font-weight: 600;
+    }
+
+    body[data-theme="dark"] .step-chip.active {
+      color: #120d07;
+    }
+
+    /* Main Content */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 10px 12px 86px;
+    }
+
+    .step-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-title {
+      font-size: 1.08em;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .step-counter {
+      font-size: 0.78em;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      box-shadow: var(--shadow);
+    }
+
+    .callout {
+      background: var(--surface-alt);
+      border-left: 3px solid var(--gold);
+      border-radius: 8px;
+      padding: 7px 10px;
+      margin-bottom: 8px;
+      font-size: 0.88em;
+      color: var(--text-muted);
+    }
+
+    .callout strong {
+      color: var(--text);
+    }
+
+    .block-label {
+      font-size: 0.82em;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .mantra-box {
+      background: var(--surface-mantra);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 9px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      line-height: 1.72;
+    }
+
+    .mantra-box:last-child {
+      margin-bottom: 0;
+    }
+
+    .mantra-line {
+      margin: 2px 0;
+    }
+
+    .mantra-line.viniyoga {
+      font-size: 0.88em;
+      color: var(--text-muted);
+    }
+
+    .danda {
+      white-space: nowrap;
+    }
+
+    /* Interactive Achamanam Stepper */
+    .achamana-box {
+      background: var(--surface-mantra);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 11px;
+      margin-bottom: 8px;
+    }
+
+    .achamana-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .achamana-mantra {
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1.65;
+      margin-bottom: 4px;
+    }
+
+    .achamana-action {
+      font-size: 0.88em;
+      margin-bottom: 8px;
+    }
+
+    .finger-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-radius: 6px;
+      padding: 2px 7px;
+      font-size: 0.78em;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .achamana-controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Tarpanam & List Grids */
+    .pill-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 5px;
+      margin-top: 4px;
+    }
+
+    .pill-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 0.88em;
+      line-height: 1.45;
+    }
+
+    .marjana-list {
+      list-style: decimal inside;
+      line-height: 1.72;
+      margin-top: 3px;
+    }
+
+    /* Japa Counter */
+    .japa-card {
+      text-align: center;
+      padding: 12px;
+    }
+
+    .japa-targets {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .japa-pad {
+      position: relative;
+      width: 156px;
+      height: 156px;
+      margin: 6px auto 8px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .japa-pad svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .ring-track {
+      fill: none;
+      stroke: var(--ring-track);
+      stroke-width: 9;
+    }
+
+    .ring-progress {
+      fill: none;
+      stroke: var(--accent);
+      stroke-width: 9;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.15s ease;
+    }
+
+    .japa-center {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .japa-count {
+      font-size: 1.85em;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--accent);
+    }
+
+    .japa-sub {
+      font-size: 0.76em;
+      color: var(--text-muted);
+    }
+
+    .japa-actions {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Collapsible Panchangam Panel */
+    .panchangam-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 7px;
+    }
+
+    .field-group label {
+      font-size: 0.78em;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .field-group input,
+    .field-group select {
+      width: 100%;
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      font-size: 0.86em;
+    }
+
+    /* Bottom Dock */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      background: var(--bg);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .bottom-dock button {
+      flex: 1;
+      padding: 8px 10px;
+      font-size: 0.9em;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(0, 0, 0, 0.55);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 14px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-title {
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .theme-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 8px;
+    }
+
+    .status-note {
+      font-size: 0.76em;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    :root {--radius:10px;--shadow:none;}
+    html {scroll-padding-top:180px;}
+    body {background:var(--bg);}
+    button {min-height:46px;padding:10px 14px;touch-action:manipulation;}
+    button:disabled {opacity:.45;cursor:default;}
+    button:focus-visible,input:focus-visible,summary:focus-visible,[tabindex]:focus-visible {outline:3px solid var(--gold);outline-offset:3px;}
+    .topbar {padding:14px max(16px,calc((100vw - 920px)/2));gap:12px;}
+    .brand {font-size:1em;letter-spacing:.01em;}
+    .topbar-row {gap:12px;}
+    .topbar-actions {flex-wrap:wrap;}
+    .sandhya-tabs {gap:8px;}
+    .sandhya-tab {font-size:.8em;padding:10px 6px;}
+    .session-bar {max-width:920px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-size:.72em;}
+    .session-bar div {display:flex;gap:8px;}
+    #statusMessage {max-width:888px;margin:0 auto;padding:0 16px;}
+    #statusMessage:empty {display:none;}
+    .step-strip {padding:10px max(16px,calc((100vw - 920px)/2));background:transparent;}
+    .step-chip {font-size:.7em;min-height:44px;}
+    .container {max-width:840px;padding:28px 20px calc(112px + env(safe-area-inset-bottom));}
+    .step-header {align-items:start;gap:16px;margin-bottom:10px;}
+    .step-title {font-size:1.15em;line-height:1.6;}
+    .source-ref,.eyebrow {font-size:.7em;color:var(--text-muted);margin:0 0 22px;}
+    .card,.mantra-box,.achamana-box {box-shadow:none;}
+    .card {padding:18px;border:0;border-bottom:1px solid var(--border);border-radius:0;background:transparent;margin-bottom:18px;}
+    .mantra-box {border:0;border-radius:0;border-bottom:1px solid var(--border);background:transparent;padding:18px 0;line-height:1.95;margin-bottom:18px;overflow-wrap:anywhere;}
+    .callout {border:0;border-radius:0;padding:16px;line-height:1.8;margin-bottom:22px;}
+    .block-label {font-size:.8em;margin-top:14px;flex-wrap:wrap;}
+    .achamana-box {padding:22px;margin:22px 0;background:var(--surface-mantra);}
+    .achamana-mantra {font-size:1.13em;line-height:1.9;margin:20px 0;}
+    .achamana-action {line-height:1.8;margin-bottom:14px;}
+    .achamana-controls {margin-top:22px;gap:10px;}
+    .finger-badge {white-space:normal;}
+    .ritual-reference {margin:20px 0;}
+    summary {cursor:pointer;color:var(--accent);padding:12px 0;min-height:44px;}
+    .reference-row {padding:14px 0;border-bottom:1px solid var(--border);line-height:1.85;}
+    .reference-row p,.reference-row small {color:var(--text-muted);font-size:.82em;}
+    .japa-pad {width:220px;height:220px;}
+    .japa-count {font-size:2.6em;font-variant-numeric:tabular-nums;}
+    #japaStatus {min-height:1.6em;font-size:.82em;color:var(--accent);}
+    .bottom-dock {padding:12px max(16px,calc((100vw - 800px)/2)) calc(12px + env(safe-area-inset-bottom));gap:14px;}
+    .bottom-dock button {min-height:54px;}
+    .modal-panel {padding:24px;}
+    .field-group {margin-bottom:16px;}
+    .field-group input {min-height:46px;}
+    .full-section {padding:24px 0;border-bottom:2px solid var(--border);}
+    .completion {padding:50px 0;text-align:center;line-height:2.5;}
+    @media(max-width:600px){.topbar{position:static;padding:14px 12px}.topbar-actions{gap:5px}.topbar-actions button{font-size:.66em;padding:8px}.brand{font-size:.84em}.sandhya-tab{font-size:.66em}.session-bar{flex-direction:column;align-items:start}.container{padding:22px 16px 110px}.step-counter{display:none}.achamana-controls button{flex:1;font-size:.75em}.japa-pad{width:200px;height:200px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;}}
+    @media print{.topbar,.session-bar,.step-strip,.bottom-dock,.modal-backdrop{display:none!important}.container{max-width:none;padding:0}.mantra-box{break-inside:avoid}}
+
+    .japa-pad {touch-action:manipulation;}
+
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <span>வைகானஸ ஸந்த்யாவந்தனம்</span>
+      </div>
+      <div class="topbar-actions">
+        <button id="fontDecBtn" title="எழுத்து அளவு குறை">A-</button>
+        <button id="fontIncBtn" title="எழுத்து அளவு கூட்டு">A+</button>
+        <button id="viewModeBtn" title="காட்சி முறை">முழு விவரம்</button>
+        <button id="wakeLockBtn" title="திரை அணைவதை தடு">திரை</button>
+        <button id="settingsBtn" class="primary">அமைப்புகள்</button>
+      </div>
+    </div>
+    <div class="sandhya-tabs" role="tablist">
+      <button class="sandhya-tab" data-sandhya="pratah">ப்ராத: (காலை)</button>
+      <button class="sandhya-tab" data-sandhya="madhyahnika">மாத்யாஹ்நிகம் (மதியம்)</button>
+      <button class="sandhya-tab" data-sandhya="sayam">ஸாயம் (மாலை)</button>
+    </div>
+  </header>
+
+  <div class="session-bar"><span id="sessionDate"></span><div><button id="resumeBtn">தொடர்க</button><button id="freshBtn">புதிதாகத் தொடங்கு</button></div></div><p id="statusMessage" role="status" class="status-note" aria-live="polite"></p><nav class="step-strip" id="stepStrip" aria-label="படிநிலைகள்"></nav>
+
+  <main class="container" id="mainContent"></main>
+
+  <footer class="bottom-dock" id="bottomDock">
+    <button id="prevStepBtn">← முந்தையது</button>
+    <button id="nextStepBtn" class="primary">அடுத்து →</button>
+  </footer>
+
+  <!-- Settings Modal -->
+  <div class="modal-backdrop" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <span class="modal-title" id="settingsModalTitle">அமைப்புகள் &amp; அபிவாதனம்</span>
+        <button id="closeSettingsBtn" aria-label="அமைப்புகளை மூடு">✕</button>
+      </div>
+
+      <div class="field-group">
+        <label>நிறத் தீம் (Theme)</label>
+        <div class="theme-row">
+          <button data-theme-choice="light" class="theme-choice">பகல்</button>
+          <button data-theme-choice="sepia" class="theme-choice">மஞ்சள்</button>
+          <button data-theme-choice="dark" class="theme-choice">இரவு</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label>விரைவு கோத்திரத் தேர்வு</label>
+        <div class="preset-row" id="gotraPresets"></div>
+      </div>
+
+      <div class="field-group">
+        <label for="gotraInput">கோத்ரம்</label>
+        <input type="text" id="gotraInput" placeholder="உதா: கௌதம" />
+      </div>
+
+      <div class="field-group">
+        <label for="pravaraInput">ப்ரவரம்</label>
+        <input type="text" id="pravaraInput" placeholder="உதா: ஆங்கிரஸ, ஆயாஸ்ய, கௌதம த்ரயார்ஷேய ப்ரவரான்வித" />
+      </div>
+
+      <div class="field-group">
+        <label for="sutraInput">ஸூத்ரம்</label>
+        <input type="text" id="sutraInput" />
+      </div>
+
+      <div class="field-group">
+        <label for="shakhaInput">ஶாகை</label>
+        <input type="text" id="shakhaInput" />
+      </div>
+
+      <div class="field-group">
+        <label for="sharmaInput">பெயர் (ஶர்மா)</label>
+        <input type="text" id="sharmaInput" />
+      </div>
+
+      <div class="block-label"><span>அபிவாதனம் முன்னோட்டம்</span></div>
+      <div class="mantra-box" id="abhivadanaPreview"></div>
+
+      <details><summary>நூல் குறிப்பு</summary><p>Sandhya Vandanam - Vaikhanasa, அச்சுப் பக்கங்கள் 76–108. ஆசமனத்தில் உங்கள் தேர்வின்படி மஹேஶ்வர: ப்ரீணாது மட்டும் பயன்படுத்தப்பட்டுள்ளது. ஜப மந்திரத்தை ஆசார்யரிடம் கற்றபடி ஜபிக்கவும் (பக். 92). கோத்ர முன்னமைவுகளை உறுதிசெய்து பயன்படுத்தவும்.</p></details>
+      <div class="status-note">அமைப்புகள் இந்த உலாவியில் சேமிக்கப்படும்.</div>
+      <div style="margin-top: 10px; display: flex; justify-content: flex-end; gap: 6px;">
+        <button id="saveSettingsBtn" class="primary">சேமிக்கவும்</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = "vaikhanasa_sandhya_state_v2";
+
+      const GOTRA_PRAVARA_MAP = [
+        {
+          key: "gautama",
+          label: "கௌதம",
+          aliases: ["கௌதம", "கௌதம கோத்ரம்", "gautama", "gauthama", "gautam"],
+          pravara: "ஆங்கிரஸ, ஆயாஸ்ய, கௌதம த்ரயார்ஷேய ப்ரவரான்வித"
+        },
+        {
+          key: "bharadwaja",
+          label: "பாரத்வாஜ",
+          aliases: ["பாரத்வாஜ", "பாரத்வாஜ கோத்ரம்", "bharadwaja", "bharadwaj", "bharadvaja"],
+          pravara: "ஆங்கிரஸ, பார்ஹஸ்பத்ய, பாரத்வாஜ த்ரயார்ஷேய ப்ரவரான்வித"
+        },
+        {
+          key: "kashyapa",
+          label: "காஶ்யப",
+          aliases: ["காஶ்யப", "காஶ்யப கோத்ரம்", "kashyapa", "kashyap", "kasyapa"],
+          pravara: "ஆவத்ஸார, நைத்ருவ, காஶ்யப த்ரயார்ஷேய ப்ரவரான்வித"
+        },
+        {
+          key: "atreya",
+          label: "ஆத்ரேய",
+          aliases: ["ஆத்ரேய", "ஆத்ரேய கோத்ரம்", "atreya", "athreya"],
+          pravara: "ஆத்ரேய, ஆர்சனானஸ, ஶ்யாவாஶ்வ த்ரயார்ஷேய ப்ரவரான்வித"
+        },
+        {
+          key: "srivatsa",
+          label: "ஶ்ரீவத்ஸ",
+          aliases: ["ஶ்ரீவத்ஸ", "ஶ்ரீவத்ஸ கோத்ரம்", "srivatsa", "shrivatsa", "vatsa"],
+          pravara: "பார்கவ, ச்யாவன, ஆப்னவான, ஔர்வ, ஜாமதக்ந்ய பஞ்சார்ஷேய ப்ரவரான்வித"
+        },
+        {
+          key: "kaushika",
+          label: "கௌஶிக",
+          aliases: ["கௌஶிக", "கௌஶிக கோத்ரம்", "kaushika", "vishwamitra", "விஶ்வாமித்ர"],
+          pravara: "வைஶ்வாமித்ர, ஆக்னமரஷண, கௌஶிக த்ரயார்ஷேய ப்ரவரான்வித"
+        },
+        {
+          key: "harita",
+          label: "ஹாரித",
+          aliases: ["ஹாரித", "ஹாரித கோத்ரம்", "harita", "hareeta"],
+          pravara: "ஆங்கிரஸ, அம்பரீஷ, யௌவநாஶ்வ த்ரயார்ஷேய ப்ரவரான்வித"
+        },
+        {
+          key: "kaundinya",
+          label: "கௌண்டிந்ய",
+          aliases: ["கௌண்டிந்ய", "கௌண்டிந்ய கோத்ரம்", "kaundinya", "koundinya"],
+          pravara: "வாஸிஷ்ட, மைத்ராவருண, கௌண்டிந்ய த்ரயார்ஷேய ப்ரவரான்வித"
+        }
+      ];
+
+      const ACHAMANA_STEPS = [
+  {
+    "mantra": "ருக்வேத: ப்ரீணாது | யஜுர்வேத: ப்ரீணாது | ஸாமவேத: ப்ரீணாது ||",
+    "action": "கோகர்ண வடிவ வலக்கையால் தீர்த்தத்தை மூன்று முறை பருகவும்.",
+    "finger": "வலக்கை → மூன்று முறை பருகுதல்"
+  },
+  {
+    "mantra": "அதர்வவேத: ப்ரீணாது | இதிஹாஸ வேத: ப்ரீணாது ||",
+    "action": "கட்டைவிரலின் அடிப்பாகத்தால் வாயை வலப்புறம், இடப்புறம் இருமுறை துடைக்கவும்.",
+    "finger": "கட்டைவிரலின் அடிப்பாகம் → வாய்"
+  },
+  {
+    "mantra": "சந்த்ரமா: ப்ரீணாது |",
+    "action": "கட்டைவிரலின் அடிப்பாகத்தால் வாயின் கீழே ஒருமுறை துடைக்கவும்.",
+    "finger": "கட்டைவிரலின் அடிப்பாகம் → வாயின் கீழ்"
+  },
+  {
+    "mantra": "மஹேஶ்வர: ப்ரீணாது |",
+    "action": "எல்லா விரல்களாலும் தலையைத் தொடவும்.",
+    "finger": "எல்லா விரல்கள் → தலை"
+  },
+  {
+    "mantra": "ஆதித்ய: ப்ரீணாது | ஸோம: ப்ரீணாது |",
+    "action": "வலது கண், இடது கண் இவைகளைத் தொடவும்.",
+    "finger": "கட்டைவிரல், மோதிர விரல் → கண்கள்"
+  },
+  {
+    "mantra": "திஶா: ப்ரீணாது | திஶா: ப்ரீணாது |",
+    "action": "வலது காது, இடது காது இவைகளைத் தொடவும்.",
+    "finger": "கட்டைவிரல், சுண்டுவிரல் → காதுகள்"
+  },
+  {
+    "mantra": "வாயு: ப்ரீணாது | வாயு: ப்ரீணாது |",
+    "action": "வலது, இடது மூக்குத்துவாரங்களைத் தொடவும்.",
+    "finger": "கட்டைவிரல், ஆள்காட்டி விரல் → நாசி"
+  },
+  {
+    "mantra": "இந்த்ர: ப்ரீணாது | இந்த்ர: ப்ரீணாது |",
+    "action": "வலது, இடது புஜங்களைத் தொடவும்.",
+    "finger": "கட்டைவிரல், சுண்டுவிரல் → புஜங்கள்"
+  },
+  {
+    "mantra": "விஷ்ணு: ப்ரீணாது |",
+    "action": "எல்லா விரல்களாலும் ஹ்ருதயத்தைத் தொடவும்.",
+    "finger": "எல்லா விரல்கள் → ஹ்ருதயம்"
+  },
+  {
+    "mantra": "அக்னி: ப்ரீணாது |",
+    "action": "கட்டைவிரலால் நாபியைத் தொடவும்.",
+    "finger": "கட்டைவிரல் → நாபி"
+  },
+  {
+    "mantra": "",
+    "action": "எல்லா விரல்களாலும் சிரஸைத் தொடவும்.",
+    "finger": "எல்லா விரல்கள் → சிரஸ்"
+  }
+];
+
+      const DVADASA_NAMAS = [
+        "கேசவம் தர்பயாமி",
+        "நாராயணம் தர்பயாமி",
+        "மாதவம் தர்பயாமி",
+        "கோவிந்தம் தர்பயாமி",
+        "விஷ்ணும் தர்பயாமி",
+        "மதுஸூதனம் தர்பயாமி",
+        "த்ரிவிக்ரமம் தர்பயாமி",
+        "வாமனம் தர்பயாமி",
+        "ஶ்ரீதரம் தர்பயாமி",
+        "ஹ்ருஷீகேசம் தர்பயாமி",
+        "பத்மநாபம் தர்பயாமி",
+        "தாமோதரம் தர்பயாமி"
+      ];
+
+      const NAVAGRAHA_NAMAS = [
+        "ஆதித்யம் தர்பயாமி",
+        "ஸோமம் தர்பயாமி",
+        "அங்காரகம் தர்பயாமி",
+        "புதம் தர்பயாமி",
+        "ப்ருஹஸ்பதிம் தர்பயாமி",
+        "ஶுக்ரம் தர்பயாமி",
+        "ஶனைஶ்சரம் தர்பயாமி",
+        "ராஹும் தர்பயாமி",
+        "கேதும் தர்பயாமி"
+      ];
+
+      const MARJANA_NINE = [
+        "ஆபோ ஹிஷ்டா மயோபுவ:",
+        "தா ந ஊர்ஜே ததாதன",
+        "மஹே ரணாய சக்ஷஸே",
+        "யோ வஶ்ஶிவதமோ ரஸ:",
+        "தஸ்ய பாஜயதேஹ ந:",
+        "உஶதீரிவ மாதர:",
+        "தஸ்மா அரங்கமாம வ:",
+        "யஸ்ய க்ஷயாய ஜின்வத",
+        "ஆபோ ஜனயதா ச ந: ||"
+      ];
+
+      const STEPS_META = [
+        { id: 0, short: "1 ஆசமனம்", title: "1. ஆசமனம் (இருமுறை)" },
+        { id: 1, short: "2 சங்கல்பம்", title: "2. பிராணாயாமம் & சங்கல்பம்" },
+        { id: 2, short: "3 மார்ஜனம்", title: "3. மார்ஜனம், மந்திராசமனம் & புனர்மார்ஜனம்" },
+        { id: 3, short: "4 அர்க்யம்", title: "4. அர்க்ய பிரதானம் & தர்ப்பணம்" },
+        { id: 4, short: "5 ஆசனம்", title: "5. ஆசன சுத்தி & ஆவாஹனம்" },
+        { id: 5, short: "6 ஜபம்", title: "6. நியாசம், தியானம் & ஜபம்" },
+        { id: 6, short: "7 உபஸ்தானம்", title: "7. உத்வாசனம் & ஸூர்யோபஸ்தானம்" },
+        { id: 7, short: "8 சமர்ப்பணம்", title: "8. வந்தனம், அபிவாதனம் & சமர்ப்பணம்" }
+      ];
+
+      const SANDHYA_CONFIG = {
+        pratah: {
+          label: "ப்ராத: ஸந்த்யாவந்தனம்",
+          direction: "கிழக்கு முகமாக",
+          kalaWord: "ப்ராதஸ்ஸந்த்யாமுபாஸிஷ்யே",
+          arghyaKalpa: "ப்ராதஸ்ஸந்த்யார்க்ய ப்ரதானம் கரிஷ்யே",
+          arghyaCount: 3,
+          mantrachamana: {
+            viniyoga: "ஸூர்யஶ்சேதி மந்த்ரஸ்ய அக்னி ரிஷி: | காயத்ரீ சந்த: | ஸூர்யோ தேவதா | அபாம் ப்ராஶனே விநியோக: ||",
+            mantra: "ஸூர்யஶ்ச மா மன்யுஶ்ச மன்யுபதயஶ்ச மன்யுக்ருதேப்ய: பாபேப்யோ ரக்ஷந்தாம் | யத்ராத்ர்யா பாபமகார்ஷம் | மனஸா வாசா ஹஸ்தாப்யாம் பத்ப்யாமுதரேண ஶிஶ்னா | ராத்ரிஸ்ததவலும்பது | யத்கிஞ்ச துரிதம் மயி | இதமஹம் மாமம்ருதயோனௌ ஸூர்யே ஜ்யோதிஷி ஜுஹோமி ஸ்வாஹா ||"
+          },
+          avahanamDeity: "காயத்ரீமாவாஹயாமி",
+          nyasaHeader: "காயத்ர்யா: விஶ்வாமித்ர ரிஷி: | தேவீ காயத்ரீ சந்த: | ஸவிதா தேவதா | காயத்ரீ மந்த்ர ஜபே விநியோக: ||",
+          dhyanam: [
+            "காயத்ரீம் ரக்தாபாம் குமாரீம் ஸுத்ருத குண்டலாக்ஷ யஜ்ஞோபவீத கமண்டலஹஸ்தாம் கனகபீடாஸனஸ்தாம் ஹம்ஸாரூடாம் ஆதித்யபதகாமினீம் த்யாயேத் ||",
+            "ப்ரஹ்மாணீ சதுரானனாக்ஷவலயா கும்பம் கரைஸ்ருக் ஸ்ருவௌ பிப்ராணாருணகாந்திரிந்துவதனா ரிக்ரூபிணீ பாலிகா | ஹம்ஸாரோஹண கேலிரம்பணமணி: பிம்பஸ்திதா பூஷிதா காயத்ரீ ஹ்ருதி பாவிதா திஶது நஸ்ஸம்பத்ஸம்ருத்திஸ்ஸதா ||",
+            "முக்தாவித்ரும ஹேமநீல தவளச்சாயைர்முகைஸ்த்ரீக்ஷணை: யுக்தாமிந்துகலா நிபத்தமகுடாம் தத்வார்த்த வர்ணாத்மிகாம் | காயத்ரீம் வரதாபயாங்குஶகஶா ஶுப்ரங்கபாலாங்கதாம் ஶங்கம் சக்ரகதாரவிந்தயுகளம் ஹஸ்தைர்வஹந்தீம் பஜே ||"
+          ],
+          japaPosture: "சூரியனுக்கு எதிர்முகமாக நின்று கொண்டோ அல்லது அமர்ந்தோ, உத்தரீயத்தால் கைகளை மூடிக்கொண்டு ஜபிக்கவும்.",
+          upasthanaKalpa: "ப்ராதஸ்ஸந்த்யோபஸ்தானம் கரிஷ்யே",
+          udvasanam: [
+            "உத்தம இத்யனுவாகஸ்ய வாமதேவ ரிஷி: | அனுஷ்டுப் சந்த: | காயத்ரீ தேவதா | காயத்ரீருத்வாஸனே விநியோக: ||",
+            "உத்தமே ஶிகரே தேவி பூம்யாம் பர்வத மூர்த்தனி | ப்ராஹ்மணேப்யோ ஹ்யனுஜ்ஞானம் கச்ச தேவி யதாஸுகம் ||",
+            
+            
+          ],
+          suryopasthanam: [
+            "மித்ரஸ்ய சர்ஷணீத்ருத: ஶ்ரவோ தேவஸ்ய ஸானஸிம் | ஸத்யம் சித்ரஶ்ரவஸ்தமம் ||",
+            "மித்ரோ ஜனான் யாதயதி ப்ரஜானன் மித்ரோ தாதார ப்ருதிவீமுதத்யாம் | மித்ர: க்ருஷ்டீரனிமிஷாபிசஷ்டே ஸத்யாய ஹவ்யம் க்ருதவத்விதேம ||",
+            "ப்ர ஸ மித்ர மர்த்தோ அஸ்து ப்ரயஸ்வான் யஸ்த ஆதித்ய ஶிக்ஷதி வ்ரதேன | ந ஹன்யதே ந ஜீயதே த்வோதோ நைனமகும்ஹோ அஶ்னோத்யந்திதோ ந தூராத் ||"
+          ]
+        },
+        madhyahnika: {
+          label: "மாத்யாஹ்நிகம் (மதியம்)",
+          direction: "வடக்கு முகமாக",
+          kalaWord: "மாத்யாஹ்நிக ஸந்த்யாமுபாஸிஷ்யே",
+          arghyaKalpa: "மாத்யாஹ்நிக அர்க்ய ப்ரதானம் கரிஷ்யே",
+          arghyaCount: 1,
+          mantrachamana: {
+            viniyoga: "ஆப: புனந்த்விதி மந்த்ரஸ்ய ஆப ரிஷி: | அனுஷ்டுப் சந்த: | ப்ரஹ்மணஸ்பதிர்தேவதா | அபாம் ப்ராஶனே விநியோக: ||",
+            mantra: "ஆப: புனந்து ப்ருதிவீம் ப்ருதிவீ பூதா புனாது மாம் | புனந்து ப்ரஹ்மணஸ்பதிர் ப்ரஹ்மபூதா புனாது மாம் | யதுச்சிஷ்டமபோஜ்யம் யத்வா துஶ்சரிதம் மம | ஸர்வம் புனந்து மாமாபோऽஸதாஞ்ச ப்ரதிக்ரஹகும் ஸ்வாஹா ||"
+          },
+          avahanamDeity: "ஸாவித்ரீமாவாஹயாமி",
+          nyasaHeader: "ஸாவித்ர்யா: விஶ்வாமித்ர ரிஷி: | அனுஷ்டுப் சந்த: | ஸவிதா தேவதா | ஸாவித்ரீ மந்த்ர ஜபே விநியோக: ||",
+          dhyanam: [
+            "ஸாவித்ரீம் ஶ்வேதாம்பராம் ஶ்வேதவர்ணாம் யௌவனீம் த்ரிநேத்ரீம் அர்த்தசந்த்ர த்ரிஶூல தாரிணீம் ரஜதபீடாஸனஸ்தாம் வ்ருஷபாரூடாம் ருத்ரதைவத்யாம் புவர்லோக வ்யவஸ்திதாம் யஜுர்வேத ஸஹிதாம் ஆதித்யபதகாமினீம் த்யாயேத் ||",
+            "ருத்ராணீ நவயௌவனா த்ரிநயனா வையாக்ர சர்மாம்பரா கட்வாங்கத்ரிஶிகாக்ஷ ஸூத்ரவலயா பீதிம் ததானாகரை: | வித்யுத்புஞ்ஜ ஜடாகலாப விலஸன்மூர்த்தேந்து மௌளிர்முதே ஸாவித்ரீ வ்ருஷவாஹனா ஸிததனுர்த்யேயா யஜூரூபிணீ ||"
+          ],
+          japaPosture: "வடக்கு முகமாக நின்று கொண்டோ அல்லது உட்கார்ந்து கொண்டோ, உத்தரீயத்தால் கைகளை மூடி, தோளுக்குச் சமமாகக் கைகளை வைத்து ஜபிக்கவும்.",
+          upasthanaKalpa: "மாத்யாஹ்நிகோபஸ்தானம் கரிஷ்யே",
+          udvasanam: [
+            "ஸாவித்ர்யா: விஶ்வாமித்ர ரிஷி: | அனுஷ்டுப் சந்த: | ஸவிதா தேவதா | ஸாவித்ர்யுத்வாஸனே விநியோக: ||",
+            "உத்தமே ஶிகரே தேவி பூம்யாம் பர்வத மூர்த்தனி | ப்ராஹ்மணேப்யோ ஹ்யனுஜ்ஞானம் கச்ச தேவி யதாஸுகம் ||"
+          ],
+          suryopasthanam: [
+            "ஆஸத்யேனேதி மந்த்ரஸ்ய ஹிரண்யகர்ப்ப ரிஷி: | த்ருஷ்டுப் சந்த: | ஸவிதா தேவதா | ஆதித்யோபஸ்தானே விநியோக: ||",
+            "ஆஸத்யேன ரஜஸா வர்த்தமானோ நிவேஶயன்னம்ருதம் மர்த்யஞ்ச | ஹிரண்யயேன ஸவிதா ரதேனா தேவோ யாதி புவனா விபஶ்யன் ||",
+            "உத்வயம் தமஸஸ்பரி பஶ்யந்தோ ஜ்யோதிருத்தரம் | தேவம் தேவத்ரா ஸூர்யமகன்ம ஜ்யோதிருத்தமம் ||",
+            "உதுத்யம் ஜாதவேதஸம் தேவம் வஹந்தி கேதவ: | த்ருஶே விஶ்வாய ஸூர்யம் ||",
+            "சித்ரம் தேவானாமுதகாதனீகம் சக்ஷுர்மித்ரஸ்ய வருணஸ்யாக்னே: | ஆப்ரா த்யாவா ப்ருதிவீ அந்தரிக்ஷகும் ஸூர்ய ஆத்மா ஜகதஸ்தஸ்துஷஶ்ச ||",
+            "தச்சக்ஷுர்தேவஹிதம் புரஸ்தாச்சுக்ரமுச்சரத் | பஶ்யேம ஶரத: ஶதம் ஜீவேம ஶரத: ஶதம் நந்தாம ஶரத: ஶதம் மோதாம ஶரத: ஶதம் பவாம ஶரத: ஶதகும் ஶ்ருணவாம ஶரத: ஶதம் ப்ரப்ரவாம ஶரத: ஶதமஜீதா: ஸ்யாம ஶரத: ஶதம் ஜ்யோக் ச ஸூர்யம் த்ருஶே ||",
+            "ய உதகான்மஹதோऽர்ணவாத் விப்ராஜமான: ஸரிரஸ்ய மத்யாத் | ஸ மா வ்ருஷபோ லோஹிதாக்ஷ: ஸூர்யோ விபஶ்சின்மனஸா புனாது ||"
+          ]
+        },
+        sayam: {
+          label: "ஸாயம் ஸந்த்யாவந்தனம்",
+          direction: "மேற்கு முகமாக",
+          kalaWord: "ஸாயம் ஸந்த்யாமுபாஸிஷ்யே",
+          arghyaKalpa: "ஸாயம் ஸந்த்யார்க்ய ப்ரதானம் கரிஷ்யே",
+          arghyaCount: 3,
+          mantrachamana: {
+            viniyoga: "அக்னிஶ்சேதி மந்த்ரஸ்ய ஸூர்ய ரிஷி: | காயத்ரீ சந்த: | அக்னிர்தேவதா | அப்யந்தஶுத்த்யர்த்தம் அபாம் ப்ராஶனே விநியோக: ||",
+            mantra: "அக்னிஶ்ச மா மன்யுஶ்ச மன்யுபதயஶ்ச மன்யுக்ருதேப்ய: பாபேப்யோ ரக்ஷந்தாம் | யதஹ்னா பாபமகார்ஷம் | மனஸா வாசா ஹஸ்தாப்யாம் பத்ப்யாமுதரேண ஶிஶ்னா | அஹஸ்ததவலும்பது | யத்கிஞ்ச துரிதம் மயி | இதமஹம் மாமம்ருதயோனௌ ஸத்யே ஜ்யோதிஷி ஜுஹோமி ஸ்வாஹா ||"
+          },
+          avahanamDeity: "ஸரஸ்வதீமாவாஹயாமி",
+          nyasaHeader: "ஸரஸ்வத்யா: விஶ்வாமித்ர ரிஷி: | அனுஷ்டுப் சந்த: | ஸரஸ்வதீ தேவதா | ஸரஸ்வதீ மந்த்ர ஜபே விநியோக: ||",
+          dhyanam: [
+            "ஸரஸ்வதீம் ஶ்யாமவர்ணாம் பீதவஸ்த்ராம் சதுர்புஜாம் ஶங்கசக்ர கதாபயஹஸ்தாம் பத்மபீடாஸனஸ்தாம் கருடாரூடாம் விஷ்ணுதைவத்யாம் ஸுவர்லோக வ்யவஸ்திதாம் ஸாமவேத ஸஹிதாம் ஆதித்யபதகாமினீம் த்யாயேத் ||",
+            "த்யேயா ஸாது ஸரஸ்வதீ பகவதீ பீதாம்பராலங்க்ருதா ஶ்யாமா ஸாமதனுர்ஜரா பரிணமத் காத்ரான்விதா வைஷ்ணவீ | தார்க்ஷ்யஸ்தா மணிநூபுராங்கதமணி க்ரைவேய பூஷோஜ்வலா ஹஸ்தாலங்க்ருத ஶங்கசக்ர ஸுகதா பீதிஸ்ஸதா ஶ்ரேயஸே ||"
+          ],
+          japaPosture: "மேற்கு முகமாக உட்கார்ந்து கொண்டு, உத்தரீயத்தால் கைகளை மூடிக்கொண்டு, நாபிக்குச் சமமாகக் கைகளை வைத்து ஜபிக்கவும்.",
+          upasthanaKalpa: "ஸாயம் ஸந்த்யோபஸ்தானம் கரிஷ்யே",
+          udvasanam: [
+            "ஸரஸ்வத்யா: விஶ்வாமித்ர ரிஷி: | அனுஷ்டுப் சந்த: | ஸரஸ்வதீ தேவதா | ஸரஸ்வத்யுத்வாஸனே விநியோக: ||",
+            "உத்தமே ஶிகரே தேவி பூம்யாம் பர்வத மூர்த்தனி | ப்ராஹ்மணேப்யோ ஹ்யனுஜ்ஞானம் கச்ச தேவி யதாஸுகம் ||"
+          ],
+          suryopasthanam: [
+            "யச்சித்தீத்யாதி பஞ்சானாம் மந்த்ராணாம் ஆதித: திஸ்ருணாம் மந்த்ராணாம் ஶுனஶ்ஶேப ரிஷி: | சதுர்த்யா: வஸிஷ்ட ரிஷி: | பஞ்சமீனாம் த்ருஷ்டுப் சந்த: | ஸர்வேஷாம் மந்த்ராணாம் வருணோ தேவதா | ஸாயம் ஸந்த்யோபஸ்தானே விநியோக: ||",
+            "யச்சித்தி தே விஶோ யதா ப்ர தேவ வருண வ்ரதம் | மினிமஸி த்யவித்யவி ||",
+            "யத்கிஞ்சேதம் வருண தைவ்யே ஜனேऽபித்ரோஹம் மனுஷ்யாஶ்சராமஸி | அசித்தீ யத்தவ தர்மா யுயோபிம மா நஸ்தஸ்மாதேனஸோ தேவ ரீரிஷ: ||",
+            "கிதவாஸோ யத்ரிரிபுர்ந தீவி யத்வா கா ஸத்யமுத யன்ன வித்ம | ஸர்வா தா விஷ்ய ஶிதிரேவ தேவாऽதா தே ஸ்யாம வருண ப்ரியாஸ: ||",
+            "இமம் மே வருண ஶ்ருதீ ஹவமத்யா ச ம்ருடய | த்வாமவஸ்யுராசகே ||",
+            "தத்வா யாமி ப்ரஹ்மணா வந்தமானஸ்ததாஶாஸ்தே யஜமானோ ஹவிர்பி: | அஹேடமானோ வருணேஹ போத்யுருஶகும் ஸ மா ந ஆயு: ப்ரமோஷீ: ||",
+            "பஶ்சிமார்க்காம் ப்ரபத்யேऽஹம் வாருணீம் வேதமாதரம் | ஸந்த்யாம் வை ஸர்வதைவத்யாம் ப்ரணம்ய பரமேஶ்வரீம் ||"
+          ]
+        }
+      };
+
+      function detectSandhyaByTime() {
+        const hour = new Date().getHours();
+        if (hour < 11) return "pratah";
+        if (hour < 16) return "madhyahnika";
+        return "sayam";
+      }
+
+      const SESSION_DEFAULT = {step:0, part:0, achamanaIndex:0, achamanaRound:1, achamanaDone:false, japaCount:0, japaTarget:28, kalaAtita:false, completed:false};
+      const DEFAULT_PROFILE = {gotra:"", pravara:"", sutra:"வைகானஸ ஸூத்ர:", shakha:"யஜுஶ்ஶாகாத்யாயீ", sharma:""};
+      let store;
+      try {store=JSON.parse(localStorage.getItem(STORAGE_KEY)||"null");} catch(e) {}
+      if (!store || typeof store!=="object" || Array.isArray(store)) store={};
+      store.sessions=store.sessions && typeof store.sessions==="object" && !Array.isArray(store.sessions)?store.sessions:{};
+      store.profile=Object.fromEntries(Object.entries(DEFAULT_PROFILE).map(([k,v])=>[k,typeof store.profile?.[k]==="string"?store.profile[k]:v]));
+      store.fontSize=Number.isFinite(store.fontSize)?Math.max(16,Math.min(28,store.fontSize)):20;
+      store.theme=["light","sepia","dark"].includes(store.theme)?store.theme:"sepia";
+      let activeDay=localDay();
+      if(new Date().getHours()<3 && Number.isFinite(store.lastSavedAt) && Date.now()-store.lastSavedAt>=0 && Date.now()-store.lastSavedAt<6*60*60*1000 && /^\d{4}-\d{2}-\d{2}$/.test(store.lastDay||"") && ["pratah","madhyahnika","sayam"].includes(store.lastSandhya) && store.sessions[store.lastDay+":"+store.lastSandhya] && !store.sessions[store.lastDay+":"+store.lastSandhya].completed) activeDay=store.lastDay;
+      let state={sandhya:(store.lastDay===activeDay && ["pratah","madhyahnika","sayam"].includes(store.lastSandhya)?store.lastSandhya:detectSandhyaByTime()),fullView:false,fontSize:store.fontSize,theme:store.theme,profile:store.profile};
+      let wakeLockSentinel=null, wakeWanted=false, lastFocus=null, storageFailed=false;
+      function localDay(){const d=new Date(); return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");}
+      function sessionKey(){return activeDay+":"+state.sandhya;}
+      function restoreSession(){
+        const raw=store.sessions[sessionKey()]||{};
+        Object.assign(state,SESSION_DEFAULT);
+        for(const k of Object.keys(SESSION_DEFAULT)) if(typeof raw[k]===typeof SESSION_DEFAULT[k]) state[k]=raw[k];
+        for(const [k,max] of [["step",7],["part",200],["achamanaIndex",ACHAMANA_STEPS.length-1],["japaCount",1000000]]) state[k]=Number.isInteger(state[k])?Math.max(0,Math.min(max,state[k])):0;
+        state.achamanaRound=state.achamanaRound===2?2:1;
+        state.japaTarget=state.japaTarget===108?108:28;
+      }
+      function saveState(){
+        store.sessions[sessionKey()]=Object.fromEntries(Object.keys(SESSION_DEFAULT).map(k=>[k,state[k]]));
+        store.fontSize=state.fontSize; store.theme=state.theme; store.profile=state.profile;store.lastDay=activeDay;store.lastSandhya=state.sandhya;store.lastSavedAt=Date.now();
+        const cutoff=new Date();cutoff.setDate(cutoff.getDate()-45);const oldest=[cutoff.getFullYear(),String(cutoff.getMonth()+1).padStart(2,"0"),String(cutoff.getDate()).padStart(2,"0")].join("-");for(const key of Object.keys(store.sessions))if(key.slice(0,10)<oldest)delete store.sessions[key];
+        try {localStorage.setItem(STORAGE_KEY,JSON.stringify(store));} catch(e){storageFailed=true; announce("சேமிக்க முடியவில்லை. இந்தத் திரையை மூடினால் முன்னேற்றம் இழக்கப்படலாம்.");}
+      }
+      function announce(text){const el=document.getElementById("statusMessage"); if(el)el.textContent=text;}
+      function lookupPravara(value){const clean=value.trim().toLowerCase();return GOTRA_PRAVARA_MAP.find(x=>x.aliases.some(a=>a.toLowerCase()===clean));}
+      restoreSession();
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      // Keeps single '|' attached to preceding text using non-breaking space; breaks only after '||'
+      function formatMantraHtml(text) {
+        const safe = escapeHtml(text).replace(/\s+\|\s+/g, " | ");
+        const parts = safe.split("||");
+        const lines = [];
+        parts.forEach((part, idx) => {
+          const trimmed = part.trim();
+          if (!trimmed) return;
+          const lineText = idx < parts.length - 1 ? `${trimmed} ||` : trimmed;
+          const isViniyoga = lineText.includes("விநியோக:") || lineText.includes("ரிஷி:");
+          lines.push(
+            `<div class="mantra-line${isViniyoga ? " viniyoga" : ""}">${lineText}</div>`
+          );
+        });
+        return lines.join("");
+      }
+
+      function renderMantraBox(text, label) {
+        return `
+          ${label ? `<div class="block-label"><span>${escapeHtml(label)}</span></div>` : ""}
+          <div class="mantra-box">${formatMantraHtml(text)}</div>
+        `;
+      }
+
+      function buildAbhivadanamText(profile) {
+        if(!profile.gotra.trim()||!profile.pravara.trim()||!profile.sharma.trim()) return "அபிவாதனத்திற்கு அமைப்புகளில் உங்கள் கோத்ரம், ப்ரவரம், பெயரை நிரப்பவும்.";
+        return `அபிவாதயே ${profile.pravara} ${profile.gotra} கோத்ர: ${profile.sutra} ${profile.shakha} ஸ்ரீ ${profile.sharma} நாமாஹமஸ்மி போ: ||`;
+      }
+      function buildSankalpamText(cfg){return `அத்ய பூர்வோக்த ஏவங்குண விஶேஷண விஶிஷ்டாயாம் அஸ்யாம் ஶுபதிதௌ, ஸ்ரீபகவதாக்ஞயா பகவத் கைங்கர்ய ரூபம், ஸ்ரீமந்நாராயண ப்ரீத்யர்த்தம் ${cfg.kalaWord} ||`;}
+      const PRANAYAMA="ஓம் பூ: | ஓம் புவ: | ஓகும் ஸுவ: | ஓம் மஹ: | ஓம் ஜன: | ஓம் தப: | ஓகும் ஸத்யம் | ஓம் தத்ஸவிதுர்வரேண்யம் பர்க்கோ தேவஸ்ய தீமஹி | தியோ யோ ந: ப்ரசோதயாத் | ஓமாபோ ஜ்யோதிரஸோऽம்ருதம் ப்ரஹ்ம பூர்புவஸ்ஸுவரோம் ||";
+      function achamanaReference(label="ஆசமனம் — ஒரு முறை") {return `<details class="ritual-reference"><summary>${label}</summary>${ACHAMANA_STEPS.map(x=>`<div class="reference-row">${x.mantra?formatMantraHtml(x.mantra):""}<p>${escapeHtml(x.action)}</p><small>${escapeHtml(x.finger)}</small></div>`).join("")}</details>`;}
+      function repeatPranayama(label="பிராணாயாமம்"){return renderMantraBox(PRANAYAMA,label);}
+      function renderKaranyasa(){
+        const parts=[['ஓம் பூ: தத்ஸவிது: அக்ன்யாத்மனே அங்குஷ்டாப்யாம் நம:', 'கட்டைவிரல்கள்'],['ஓம் புவ: வரேணீயம் வாய்வாத்மனே தர்ஜநீப்யாம் நம:', 'ஆள்காட்டி விரல்கள்'],['ஓகும் ஸுவ: பர்க்கோ தேவஸ்ய ஆதித்யாத்மனே மத்யமாப்யாம் நம:', 'நடு விரல்கள்'],['ஓம் பூ: தீமஹி ஸத்யாத்மனே அநாமிகாப்யாம் நம:', 'மோதிர விரல்கள்'],['ஓம் புவ: தியோ யோ ந: ஞானாத்மனே கனிஷ்டிகாப்யாம் நம:', 'சுண்டு விரல்கள்'],['ஓகும் ஸுவ: ப்ரசோதயாத் ஐஶ்வர்யாத்மனே கரதலகரப்ருஷ்டாப்யாம் நம:', 'உள்ளங்கைகள், புறங்கைகள்']];
+        return `<div class="card"><h2 class="block-label">கரநியாசம்</h2>${parts.map(([m,a])=>`<div class="reference-row">${formatMantraHtml(m+" | ")}<p class="status-note">${a}</p></div>`).join("")}</div>`;
+      }
+
+      function renderStep0(cfg){
+        const cur=ACHAMANA_STEPS[state.achamanaIndex];
+        return `<div class="callout">${cfg.direction} அமர்ந்து புரோக்ஷணம் செய்து, ஆசமனத்தை இருமுறை செய்யவும்.</div>
+        ${renderMantraBox("அபவித்ர: பவித்ரோ வா ஸர்வாவஸ்தாங்கதோऽபி வா | யஸ்மரேத் புண்டரீகாக்ஷம் ஸ பாஹ்யாப்யந்தரஶ்சுசி: ||","புரோக்ஷணம்")}
+        <div class="achamana-box"><div class="achamana-meta" aria-live="polite">சுற்று ${state.achamanaRound} / 2 · அங்கம் ${state.achamanaIndex+1} / ${ACHAMANA_STEPS.length}</div>
+        ${state.achamanaDone?'<h2 class="achamana-mantra">இரு சுற்றுகளும் நிறைவு</h2>':`<div class="achamana-mantra" aria-live="polite">${formatMantraHtml(cur.mantra)}</div><p class="achamana-action">${cur.action}</p><p class="finger-badge">${cur.finger}</p>`}
+        <div class="achamana-controls"><button id="achPrevBtn" ${!state.achamanaDone&&state.achamanaIndex===0&&state.achamanaRound===1?'disabled':''}>முந்தைய அங்கம்</button><button id="achNextBtn" class="primary" ${state.achamanaDone?'disabled':''}>${state.achamanaRound===2&&state.achamanaIndex===ACHAMANA_STEPS.length-1?'சுற்றை முடி':'அடுத்த அங்கம்'}</button><button id="achResetBtn">மீட்டமை</button></div></div>
+        ${achamanaReference("முழு ஆசமன வரிசை")}`;
+      }
+      function renderStep1(cfg){return repeatPranayama()+renderMantraBox(buildSankalpamText(cfg),"ஸங்கல்பம்");}
+
+      function renderStep2(cfg) {
+        return `
+          ${renderMantraBox("ஆபோஹிஷ்டேதி மந்த்ரஸ்ய ஸிந்துத்வீப ரிஷி: | காயத்ரீ சந்த: | ஆபோ தேவதா | மார்ஜனே விநியோக: ||", "மார்ஜன நியாசம்")}
+          <div class="card">
+            <div class="block-label"><span>மார்ஜனம் (1–7 தலை, 8 பாதம், 9 சிரஸ் &amp; சுற்றிக்கொள்ளல்)</span></div>
+            <ol class="marjana-list">
+              ${MARJANA_NINE.map(line => `<li>${escapeHtml(line)}</li>`).join("")}
+            </ol>
+          </div>
+          ${renderMantraBox(cfg.mantrachamana.viniyoga + " " + cfg.mantrachamana.mantra, "மந்திராசமனம் (அபாம் ப்ராஶனம்)")}
+          <div class="callout">
+            <strong>தொடர்ச்சி:</strong> மந்திராசமனத்திற்குப் பின் <strong>ஒரு முறை ஆசமனம்</strong> செய்து, கீழ்க்கண்ட புனர்மார்ஜன மந்திரம் மற்றும் <em>ஆபோ ஹிஷ்டா...</em> சொல்லிப் புரோக்ஷிக்கவும்.
+          </div>
+          ${achamanaReference()}
+          ${renderMantraBox("ததிக்ராவண்ண இதி மந்த்ரஸ்ய வாமதேவ ரிஷி: | அனுஷ்டுப் சந்த: | ஸுரபிமதீ தேவதா | மார்ஜனே விநியோக: || ததிக்ராவண்ணோ அகாரிஷம் ஜிஷ்ணோரஶ்வஸ்ய வாஜின: | ஸுரபி நோ முகாகரத் ப்ரண ஆயூகும்ஷி தாரிஷத் ||", "புனர்மார்ஜனம்")}
+          ${renderMantraBox(MARJANA_NINE.join(" | "),"மீண்டும் மார்ஜனம்")}
+          ${repeatPranayama()}
+        `;
+      }
+
+      function renderStep3(cfg) {
+        const extraPrayaschitta = state.kalaAtita
+          ? repeatPranayama()+renderMantraBox("ஸ்ரீமந்நாராயண ப்ரீத்யர்த்தம் காலாதீத ப்ராயச்சித்த ஸூர்ய அர்க்ய ப்ரதானம் கரிஷ்யே ||","காலாதீத ஸங்கல்பம்")+renderMantraBox("ப்ரஹ்மன் விவஸ்வதே கர்மதாயினே விஶ்வவேதஸே | ஜகத்பவித்ர ருசயே ஸவித்ரே பாஸ்வதே நம: ||", "காலாதீத ப்ராயச்சித்த அர்க்யம் — ஒரு முறை")
+          : "";
+
+        return `
+          <div class="card">
+            <div class="block-label">
+              <span>அர்க்ய சங்கல்பம் &amp; எண்ணிக்கை (${cfg.arghyaCount} முறை)</span>
+              <button id="toggleKalaAtitaBtn" class="${state.kalaAtita ? "active-pill" : ""}">
+                காலாதீத ப்ராயச்சித்தம்: ${state.kalaAtita ? "ஆம்" : "இல்லை"}
+              </button>
+            </div>
+            <div class="mantra-box">${formatMantraHtml("ஸ்ரீபகவதாக்ஞயா ஸ்ரீமந்நாராயண ப்ரீத்யர்த்தம் " + cfg.arghyaKalpa + " ||")}</div>
+          </div>
+          ${renderMantraBox("அர்க்ய ப்ரதான மந்த்ரஸ்ய விஶ்வாமித்ர ரிஷி: | காயத்ரீ சந்த: | ஸவிதா தேவதா | நிம் பீஜம் | யம் ஶக்தி: | நம் ப்ராணம் | யாத் கீலகம் | அர்க்ய ப்ரதானே விநியோக: || தத்ஸவிது: ப்ரஹ்மாத்மனே ஹ்ருதயாய நம: | வரேண்யம் விஷ்ண்வாத்மனே ஶிரஸே ஸ்வாஹா | பர்க்கோ தேவஸ்ய ருத்ராத்மனே ஶிகாயை வௌஷட் | தீமஹி ஸத்யாத்மனே கவசாய ஹும் | தியோ யோ ந: ஞானாத்மனே நேத்ரத்ரயாய வஷட் | ப்ரசோதயாத் பரப்ரஹ்மாத்மனே அஸ்த்ராய பட் | பூர்புவஸ்ஸுவரோமிதி திக்பந்த: ||", "அர்க்ய நியாசம் & அங்கநியாசம்")}
+          ${renderMantraBox("ஓம் பூர்புவஸ்ஸுவ: | தத்ஸவிதுர்வரேண்யம் பர்க்கோ தேவஸ்ய தீமஹி | தியோ யோ ந: ப்ரசோதயாத் ||", "அர்க்ய மந்திரம் (" + cfg.arghyaCount + " முறை விடவும்)")}
+          ${extraPrayaschitta}
+          ${renderMantraBox("அஸாவாதித்யோ ப்ரஹ்ம ||", "ஆத்ம பிரதக்ஷிணம் & ஐக்கியானுசந்தானம்")} ${achamanaReference()}
+          <div class="card">
+            <div class="block-label"><span>துவாதச நாம தர்ப்பணம்</span></div>
+            <div class="pill-grid">
+              ${DVADASA_NAMAS.map(n => `<div class="pill-item">${escapeHtml(n)}</div>`).join("")}
+            </div>
+          </div>
+          <div class="card">
+            <div class="block-label"><span>நவக்ரஹ தர்ப்பணம்</span></div>
+            <div class="pill-grid">
+              ${NAVAGRAHA_NAMAS.map(n => `<div class="pill-item">${escapeHtml(n)}</div>`).join("")}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStep4(cfg) {
+        return `
+          ${achamanaReference()} ${renderMantraBox("ஸ்ரீக்ருஷ்ணார்ப்பணமஸ்து ||","தீர்த்தம் விடுதல்")}
+          ${renderMantraBox("ஆப்ரஹ்மலோகதாஶேஷா: ஆலோகா லோகபர்வதா: | ஏவம் ஸந்தி த்விஜா தேவாஸ்தேப்யோ நித்யம் நமோ நம: || ஆப: காமந்து பூதாத்யா: ஸர்வே தே பூமிபாரகா: | ஏதாஸாமவிரோதேன ப்ரஹ்மகர்ம ஸமாரபே || ஸ்ரீலக்ஷ்மீ வல்லபாரம்பாம் விகனோ முனிமத்யமாம் | அஸ்மதாச்சார்ய பர்யந்தாம் வந்தே குரு பரம்பராம் || அஸ்மத் குருப்யோ நம: | அஸ்மத் பரமகுருப்யோ நம: | ஸ்ரீமத் விகனஸ குருப்யோ நம: ||", "ஆசன விதி & குரு வந்தனம்")}
+          ${renderMantraBox("ஆஸனம் ஸுகாஸனம் | ஆஸனமந்த்ரஸ்ய ப்ருதிவ்யா மேருப்ருஷ்ட ரிஷி: | ஸுதலம் சந்த: | ஸ்ரீகூர்மோ தேவதா | கும் பீஜம் | லம் ஶக்தி: | பட் கீலகம் | ஆஸனஶுத்த்யர்த்தே ஆஸனே விநியோக: || ப்ருத்வீ த்வயா த்ருதா லோகா தேவி த்வம் விஷ்ணுனா த்ருதா | த்வஞ்ச தாரய மாம் தேவி பவித்ரம் குரு சாஸனம் || அபஸர்பந்து தே பூதா: யே பூதா புவி ஸம்ஸ்திதா: | யே பூதா விக்னகர்த்தாரஸ்தே கச்சந்து ஆஜ்ஞயா ஹரே: || ஆதாரஶக்த்யை நம: | அம் அனந்தாஸனாய நம: | விம் விமலாஸனாய நம: | கும் கூர்மாஸனாய நம: | பம் பத்மாஸனாய நம: | ஹும்பட் இதமாஸனம் ||", "ஆசன சுத்தி")}
+          ${renderMantraBox("காம் அங்குஷ்டாப்யாம் நம: | கீம் தர்ஜநீப்யாம் நம: | கூம் மத்யமாப்யாம் நம: | கைம் அநாமிகாப்யாம் நம: | கௌம் கனிஷ்டிகாப்யாம் நம: | க: கரதலகரப்ருஷ்டாப்யாம் நம: || காம் ஹ்ருதயாய நம: | கீம் ஶிரஸே ஸ்வாஹா | கூம் ஶிகாயை வௌஷட் | கைம் கவசாய ஹும் | கௌம் நேத்ரத்ரயாய வஷட் | க: அஸ்த்ராய பட் | பூர்புவஸ்ஸுவரோமிதி திக்பந்த: ||","ஆசன நியாசம் — பக். 86")}
+          ${renderMantraBox("ஓம் ப்ரணவஸ்ய ப்ரஹ்மா ரிஷி: | தேவீ காயத்ரீ சந்த: | பரமாத்மா ஸவிதா நாராயணோ தேவதா || பூராதி ஸப்த வ்யாஹ்ருதீனாம் அத்ரி ப்ருகு குத்ஸ வஸிஷ்ட கௌதம காஶ்யப ஆங்கிரஸ ரிஷய: | தஶப்ராணாயாமே விநியோக: ||", "தஶ பிராணாயாம விநியோகம்")} ${repeatPranayama("பிராணாயாமம் — 10 முறை")}
+          ${renderMantraBox("ஆயாத்வித்யனுவாகஸ்ய வாமதேவ ரிஷி: | அனுஷ்டுப் சந்த: | காயத்ரீ தேவதா | ஆவாஹனே விநியோக: || ஆயாது வரதா தேவீ அக்ஷரம் ப்ரஹ்ம ஸம்மிதம் | காயத்ரீம் சந்தஸாம் மாதேதம் ப்ரஹ்ம ஜுஷஸ்வ ந: || ஓஜோऽஸி ஸஹோऽஸி பலமஸி ப்ராஜோऽஸி தேவானாம் தாமநாமாஸி விஶ்வமஸி விஶ்வாயு: ஸர்வமஸி ஸர்வாயு: அபிபூரோம் " + cfg.avahanamDeity + ", சந்தர்ஷிமாவாஹயாமி, ஶ்ரியமாவாஹயாமி, பலமாவாஹயாமி || ப்ரஸீத தேவி துஷ்டா த்வம் ப்ரவிஶ்ய ஹ்ருதயம் மம ||", "ஆவாஹனம்")}
+        `;
+      }
+
+      function renderStep5(cfg) {
+        const radius = 66;
+        const circumference = 2 * Math.PI * radius;
+        const clamped = Math.min(state.japaCount, state.japaTarget);
+        const offset = circumference * (1 - clamped / Math.max(1, state.japaTarget));
+
+        return `
+          ${renderMantraBox(cfg.nyasaHeader,"ஜப விநியோகம்")} ${renderKaranyasa()}
+          ${renderMantraBox( " ஓம் பூ: தத்ஸவிது: அக்ன்யாத்மனே ஹ்ருதயாய நம: | ஓம் புவ: வரேணீயம் வாய்வாத்மனே ஶிரஸே ஸ்வாஹா | ஓகும் ஸுவ: பர்க்கோ தேவஸ்ய ஆதித்யாத்மனே ஶிகாயை வௌஷட் | ஓம் பூ: தீமஹி ஸத்யாத்மனே கவசாய ஹும் | ஓம் புவ: தியோ யோ ந: ஞானாத்மனே நேத்ரத்ரயாய வஷட் | ஓகும் ஸுவ: ப்ரசோதயாத் ஐஶ்வர்யாத்மனே அஸ்த்ராய பட் | பூர்புவஸ்ஸுவரோமிதி திக்பந்த: ||", "அங்கநியாசம்")}
+          <div class="card">
+            <div class="block-label"><span>தியான ஸ்லோகங்கள்</span></div>
+            ${cfg.dhyanam.map(d => `<div class="mantra-box">${formatMantraHtml(d)}</div>`).join("")}
+          </div>
+          <div class="callout">
+            <strong>ஜப விதி:</strong> ${cfg.japaPosture}
+          </div>
+          ${repeatPranayama()}
+          ${renderMantraBox(`ஸ்ரீபகவதாக்ஞயா பகவத் கைங்கர்ய ரூபம் ஸ்ரீமந்நாராயண ப்ரீத்யர்த்தம் ${state.japaTarget===108?"அஷ்டோத்தரஶத":"அஷ்டாவிம்ஶதி"} ஸங்க்யாக காயத்ரீ மஹாமந்த்ர ஜபம் கரிஷ்யே ||`,"ஜப ஸங்கல்பம்")}
+          <div class="card japa-card">
+            <div class="japa-targets">
+              ${[28, 108].map(t => `
+                <button class="japa-target-btn ${state.japaTarget === t ? "active-pill" : ""}" data-target="${t}" aria-pressed="${state.japaTarget===t}">${t}</button>
+              `).join("")}
+            </div>
+            <div class="japa-pad" id="japaPad" role="button" tabindex="0" aria-label="ஜபம் ${state.japaCount}, இலக்கு ${state.japaTarget}. ஒன்று கூட்டு">
+              <svg viewBox="0 0 156 156">
+                <circle class="ring-track" cx="78" cy="78" r="${radius}" />
+                <circle class="ring-progress" cx="78" cy="78" r="${radius}"
+                  stroke-dasharray="${circumference.toFixed(2)}"
+                  stroke-dashoffset="${offset.toFixed(2)}" />
+              </svg>
+              <div class="japa-center">
+                <span class="japa-count" id="japaCountDisplay" aria-live="polite" aria-atomic="true">${state.japaCount}</span>
+                <span class="japa-sub">/ ${state.japaTarget} ஜபம்</span>
+              </div>
+            </div>
+            <p id="japaStatus" role="status">${state.japaCount>=state.japaTarget?"இலக்கு நிறைவு":""}</p>
+            <div class="japa-actions">
+              <button id="japaMinusBtn">-1</button>
+              <button id="japaPlusBtn" class="primary">+1 எண்</button>
+              <button id="japaResetBtn">மீட்டமை</button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderStep6(cfg) {
+        return ` ${repeatPranayama()} ${renderMantraBox("ஸ்ரீபகவதாக்ஞயா ஸ்ரீமந்நாராயண ப்ரீத்யர்த்தம் "+cfg.upasthanaKalpa+" ||","உபஸ்தான ஸங்கல்பம்")} ${state.sandhya==="pratah"?renderMantraBox("உத்திஷ்ட தேவி கந்தவ்யம் புனராகமனாய ச ||","உத்வாசன முன்னுரை"):""}
+          <div class="callout">
+            <strong>உபஸ்தானம்:</strong> எழுந்து நின்று, நூலில் கூறியபடி செய்யவும்.
+          </div>
+          <div class="card">
+            <div class="block-label"><span>உத்வாசனம்</span></div>
+            ${cfg.udvasanam.map(u => `<div class="mantra-box">${formatMantraHtml(u)}</div>`).join("")}
+          </div>
+          <div class="card">
+            <div class="block-label"><span>ஸூர்யோபஸ்தானம்</span></div>
+            ${cfg.suryopasthanam.map(s => `<div class="mantra-box">${formatMantraHtml(s)}</div>`).join("")}
+          </div>
+          ${state.sandhya==="pratah"?renderMantraBox("உதிதார்க்காம் ப்ரபத்யேஹமிந்த்ராணீம் வேதமாதரம் | ஸந்த்யாம் வை ஸர்வதைவத்யாம் ப்ரணம்ய பரமேஶ்வரீம் ||","ஸந்த்யா வந்தனம்"):""}
+        `;
+      }
+
+      function renderStep7() {
+        const abhivadanamLine = buildAbhivadanamText(state.profile);
+        return `
+          ${renderMantraBox("ஸந்த்யாயை நம: | ஸாவித்ர்யை நம: | காயத்ர்யை நம: | ஸரஸ்வத்யை நம: || இந்த்ராய நம: | அக்னயே நம: | யமாய நம: | நிர்ருதயே நம: | வருணாய நம: | வாயவே நம: | குபேராய நம: | ஈஶானாய நம: || ஓம் நாராயணாய நம: | க்ரஹேப்யோ நம: | நக்ஷத்ரேப்யோ நம: | தாராகணேப்யோ நம: | பூதேப்யோ நம: | பூததேவேப்யோ நம: | நாகேப்யோ நம: | நாகதேவேப்யோ நம: | விஶ்வேப்யோ தேவேப்யோ நம: | ஸர்வேப்யோ தேவதாப்யோ நம: | ஸப்தரிஷிப்யோ நம: | ஸப்தரிஷிபத்னீப்யோ நம: | முனிப்யோ நம: | குருப்யோ நம: | குருபத்னீப்யோ நம: | ரிஷிப்யோ நம: | ஆச்சார்யேப்யோ நம: | ஆச்சார்யபத்னீப்யோ நம: || பித்ருப்யோ நம: | பிதாமஹேப்யோ நம: | ப்ரபிதாமஹேப்யோ நம: | ஜ்ஞாதிவர்கேப்யோ நம: | பித்ருபத்னீப்யோ நம: | பிதாமஹபத்னீப்யோ நம: | ப்ரபிதாமஹபத்னீப்யோ நம: | ஜ்ஞாதிவர்கபத்னீப்யோ நம: ||", "திக்தேவதா வந்தனம்")}
+          ${renderMantraBox("காமோऽகார்ஷீன்மன்யுரகார்ஷீந்நமோ நம: ||","காதுகளை மூடி ஆத்ம பிரதக்ஷிணம் — பக். 95")}
+          <div class="card">
+            <div class="block-label">
+              <span>அபிவாதனம்</span>
+              <button id="editProfileInlineBtn">மாற்று</button>
+            </div>
+            <div class="mantra-box">${formatMantraHtml(abhivadanamLine)}</div>
+          </div>
+          ${renderMantraBox("ஆகாஶாத்பதிதம் தோயம் யதா கச்சதி ஸாகரம் | ஸர்வதேவ நமஸ்கார: கேஶவம் ப்ரதிகச்சதி || நமஸ்ஸவித்ரே ஜகதேக சக்ஷுஷே ஜகத்ப்ரஸூதி ஸ்திதிநாஶ ஹேதவே | த்ரயீமயாய த்ரிகுணாத்ம தாரிணே விரிஞ்சி நாராயண ஶங்கராத்மனே || த்யேய: ஸதா ஸவித்ருமண்டல மத்யவர்த்தீ நாராயண: ஸரஸிஜாஸன ஸந்நிவிஷ்ட: | கேயூரவான் மகரகுண்டலவான் கிரீடீ ஹாரீ ஹிரண்மயவபுர்த்ருத ஶங்கசக்ர: || ஶாந்தாகாரம் புஜகஶயனம் பத்மநாபம் ஸுரேஶம் விஶ்வாகாரம் ககனஸத்ருஶம் மேகவர்ணம் ஶுபாங்கம் | லக்ஷ்மீகாந்தம் கமலநயனம் யோகிஹ்ருத்த்யானகம்யம் வந்தே விஷ்ணும் பவபயஹரம் ஸர்வலோகைக நாதம் || அன்யதா ஶரணம் நாஸ்தி த்வமேவ ஶரணம் மம | தஸ்மாத் காருண்யபாவேன ரக்ஷ ரக்ஷ ஜனார்தன || மந்த்ரஹீனம் க்ரியாஹீனம் பக்திஹீனம் ஜனார்தன | யஜ்ஜப்தம் து மயா தேவ பரிபூர்ணம் ததஸ்து தே || ப்ராயஶ்சித்தான்யஶேஷாணி ஜபகர்மாத்மகானி வை | யானி தேஷாமஶேஷாணாம் க்ருஷ்ணானுஸ்மரணம் பரம் ||", "நிறைவு ஸ்லோகங்கள் & சமர்ப்பணம்")}
+          <div class="callout">இரு கை விரல்களையும் கட்டைவிரலால் தடவி, கீழுள்ள நாமங்களை ஐந்து முறை ஜபிக்கவும்.</div>
+          ${renderMantraBox("ஓம் ஶ்ரீஶாய நம: | ஓம் ஶ்ரீக்ருஷ்ணாய நம: ||","க்ருஷ்ண ஸ்மரணம் — ஐந்து முறை")}
+          <div class="callout">கீழுள்ள ஸ்லோகத்துடன் தீர்த்தம் விடவும்.</div>
+          ${renderMantraBox("காயேன வாசா மனஸேந்த்ரியைர்வா புத்த்யாத்மனா வா ப்ரக்ருதே: ஸ்வபாவாத் | கரோமி யத்யத் ஸகலம் பரஸ்மை நாராயணாயேதி ஸமர்ப்பயாமி || ஸர்வம் ஸ்ரீக்ருஷ்ணார்ப்பணமஸ்து ||","ஸமர்ப்பணம்")}
+          ${achamanaReference("இறுதி ஆசமனம் — ஒரு முறை")}
+          ${renderMantraBox("ஸ்ரீரங்கமங்கலநிதிம் கருணாநிவாஸம் ஸ்ரீவேங்கடாத்ரி ஶிகராலய காளமேகம் | ஸ்ரீஹஸ்திஶைல ஶிகரோஜ்ஜ்வல பாரிஜாதம் ஸ்ரீஶம் நமாமி ஶிரஸா யதுஶைலதீபம் ||","இறுதி வந்தனம் — பக். 98")}
+          <div class="callout">பெருமாளை வணங்கி, கோத்ர ப்ரவரம் சொல்லிப் பெரியோர்களை வணங்கவும்.</div>
+        `;
+      }
+
+      function renderStepBody(stepId, cfg) {
+        switch (stepId) {
+          case 0: return renderStep0(cfg);
+          case 1: return renderStep1(cfg);
+          case 2: return renderStep2(cfg);
+          case 3: return renderStep3(cfg);
+          case 4: return renderStep4(cfg);
+          case 5: return renderStep5(cfg);
+          case 6: return renderStep6(cfg);
+          case 7: return renderStep7(cfg);
+          default: return "";
+        }
+      }
+
+      const PAGE_REFS=["76–78","78–79","79–81","81–84","85–89","89–92","92–93 / 101–108","93–98"];
+      let pageParts=[];
+      function splitParts(html){const t=document.createElement('template');t.innerHTML=html;const items=[];let pending='';for(const el of t.content.children){if(el.classList.contains('block-label')||el.classList.contains('callout')){pending+=el.outerHTML;continue;}items.push(pending+el.outerHTML);pending='';}if(pending)items.push(pending);return items;}
+      function renderApp(){
+        document.documentElement.style.setProperty('--font-size',state.fontSize+'px');document.body.dataset.theme=state.theme;
+        document.querySelectorAll('.sandhya-tab').forEach(b=>{const active=b.dataset.sandhya===state.sandhya;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+        document.getElementById('sessionDate').textContent=activeDay+' · '+SANDHYA_CONFIG[state.sandhya].label;
+        document.getElementById('viewModeBtn').textContent=state.fullView?'பயிற்சிக் காட்சி':'முழு நூல்';
+        const strip=document.getElementById('stepStrip');strip.innerHTML=STEPS_META.map(x=>`<button class="step-chip ${state.step===x.id?'active':''}" data-step="${x.id}" ${state.step===x.id?'aria-current="step"':''}>${x.short}</button>`).join('');
+        const cfg=SANDHYA_CONFIG[state.sandhya], main=document.getElementById('mainContent');
+        const heading=`<div class="step-header"><h1 class="step-title" tabindex="-1">${STEPS_META[state.step].title}</h1><span class="step-counter">${state.step+1} / 8</span></div>`;
+        if(state.completed&&!state.fullView){main.innerHTML=`<section class="completion"><p class="eyebrow">${cfg.label}</p><h1 class="step-title" tabindex="-1">ஸந்த்யாவந்தனம் நிறைவு</h1><p>${state.japaCount} / ${state.japaTarget} ஜபம்</p><p>${activeDay}</p><button id="reviewBtn">இறுதிப் படியைப் பார்</button></section>`;}
+        else if(state.fullView){main.innerHTML=STEPS_META.map(x=>`<section class="full-section"><h2 class="step-title">${x.title}</h2><p class="source-ref">அச்சுப் பக்கம் ${PAGE_REFS[x.id]}</p>${renderStepBody(x.id,cfg)}</section>`).join('');}
+        else {pageParts=state.step===0?[renderStep0(cfg)]:splitParts(renderStepBody(state.step,cfg));state.part=Math.max(0,Math.min(state.part,pageParts.length-1));main.innerHTML=heading+`<p class="source-ref">அச்சுப் பக்கம் ${PAGE_REFS[state.step]} · பகுதி ${state.part+1} / ${pageParts.length}</p><div class="practice-part">${pageParts[state.part]}</div>`;}
+        document.getElementById('bottomDock').style.display=state.fullView||state.completed?'none':'flex';
+        document.getElementById('prevStepBtn').disabled=state.step===0&&state.part===0;
+        const last=state.step===7&&state.part===pageParts.length-1;
+        document.getElementById('nextStepBtn').textContent=last?'நிறைவு செய்':'அடுத்து →';
+        document.getElementById('resumeBtn').disabled=!state.completed&&!state.fullView;
+        bindDynamicControls();
+        const chip=strip.querySelector('.active');if(chip)strip.scrollLeft=Math.max(0,chip.offsetLeft-strip.offsetLeft-strip.clientWidth/2+chip.clientWidth/2);
+        if(storageFailed)announce('சேமிக்க முடியவில்லை. முன்னேற்றம் இந்தத் திரையில் மட்டுமே உள்ளது.');
+      }
+      function focusHeading(){window.scrollTo(0,0);document.querySelector('h1')?.focus({preventScroll:true});}
+      function navigate(delta){if(state.fullView||state.completed)return;if(delta>0){if(state.part<pageParts.length-1)state.part++;else if(state.step<7){state.step++;state.part=0;}else state.completed=true;}else if(state.part>0)state.part--;else if(state.step>0){state.step--;state.part=state.step===0?0:splitParts(renderStepBody(state.step,SANDHYA_CONFIG[state.sandhya])).length-1;}saveState();renderApp();focusHeading();}
+      function incrementJapa(delta){state.japaCount=Math.max(0,Math.min(1000000,state.japaCount+delta));saveState();const el=document.getElementById('japaCountDisplay');if(el)el.textContent=state.japaCount;const ring=document.querySelector('.ring-progress');if(ring)ring.style.strokeDashoffset=(2*Math.PI*66*(1-Math.min(state.japaCount,state.japaTarget)/state.japaTarget)).toFixed(2);const status=document.getElementById('japaStatus');if(status)status.textContent=state.japaCount>=state.japaTarget?'இலக்கு நிறைவு':'';document.getElementById('japaPad')?.setAttribute('aria-label',`ஜபம் ${state.japaCount}, இலக்கு ${state.japaTarget}. ஒன்று கூட்டு`);if(delta>0&&state.japaCount===state.japaTarget)navigator.vibrate?.(60);}
+      function listen(id,fn){document.getElementById(id)?.addEventListener('click',fn);}
+      function bindDynamicControls(){
+        document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>{state.step=Number(b.dataset.step);state.part=0;state.completed=false;saveState();renderApp();focusHeading();});
+        listen('reviewBtn',()=>{state.completed=false;state.step=7;state.part=0;saveState();renderApp();});
+        listen('achPrevBtn',()=>{if(state.achamanaDone)state.achamanaDone=false;else if(state.achamanaIndex>0)state.achamanaIndex--;else if(state.achamanaRound===2){state.achamanaRound=1;state.achamanaIndex=ACHAMANA_STEPS.length-1;}saveState();renderApp();document.getElementById('achPrevBtn')?.focus({preventScroll:true});});
+        listen('achNextBtn',()=>{if(state.achamanaDone)return;if(state.achamanaIndex<ACHAMANA_STEPS.length-1)state.achamanaIndex++;else if(state.achamanaRound===1){state.achamanaRound=2;state.achamanaIndex=0;}else state.achamanaDone=true;saveState();renderApp();document.getElementById(state.achamanaDone?'nextStepBtn':'achNextBtn')?.focus({preventScroll:true});});
+        listen('achResetBtn',()=>{if(!confirm('ஆசமன முன்னேற்றத்தை மீட்டமைக்கவா?'))return;state.achamanaIndex=0;state.achamanaRound=1;state.achamanaDone=false;saveState();renderApp();});
+        listen('toggleKalaAtitaBtn',()=>{state.kalaAtita=!state.kalaAtita;saveState();renderApp();});
+        document.querySelectorAll('.japa-target-btn').forEach(b=>b.onclick=()=>{state.japaTarget=Number(b.dataset.target);saveState();renderApp();});
+        listen('japaPad',()=>incrementJapa(1));document.getElementById('japaPad')?.addEventListener('keydown',e=>{if((e.key===' '||e.key==='Enter')&&!e.repeat){e.preventDefault();incrementJapa(1);}});
+        listen('japaPlusBtn',()=>incrementJapa(1));listen('japaMinusBtn',()=>incrementJapa(-1));listen('japaResetBtn',()=>{if(confirm('ஜப எண்ணிக்கையை பூஜ்ஜியமாக்கவா?')){state.japaCount=0;saveState();renderApp();}});listen('editProfileInlineBtn',openSettingsModal);
+      }
+      function updateSettingsPreview(){const draft=Object.fromEntries(['gotra','pravara','sutra','shakha','sharma'].map(k=>[k,document.getElementById(k+'Input').value]));document.getElementById('abhivadanaPreview').innerHTML=formatMantraHtml(buildAbhivadanamText(draft));}
+      function renderGotraPresets(){const el=document.getElementById('gotraPresets');el.innerHTML=GOTRA_PRAVARA_MAP.map(g=>`<button data-gotra-key="${g.key}">${g.label}</button>`).join('');el.querySelectorAll('button').forEach(b=>b.onclick=()=>{const g=GOTRA_PRAVARA_MAP.find(x=>x.key===b.dataset.gotraKey);const old=document.getElementById('pravaraInput').value;if(old&&old!==g.pravara&&!confirm('தற்போதைய ப்ரவரத்தை மாற்றவா?'))return;document.getElementById('gotraInput').value=g.label;document.getElementById('pravaraInput').value=g.pravara;updateSettingsPreview();});}
+      function openSettingsModal(){lastFocus=document.activeElement?.closest('button')||document.getElementById('settingsBtn');for(const k of Object.keys(DEFAULT_PROFILE))document.getElementById(k+'Input').value=state.profile[k];document.querySelectorAll('.theme-choice').forEach(b=>{b.classList.toggle('active-pill',b.dataset.themeChoice===state.theme);b.setAttribute('aria-pressed',String(b.dataset.themeChoice===state.theme));});renderGotraPresets();updateSettingsPreview();document.getElementById('settingsModal').classList.add('open');for(const el of document.body.children)if(el.id!=='settingsModal'&&el.tagName!=='SCRIPT')el.inert=true;document.getElementById('closeSettingsBtn').focus();}
+      function closeSettingsModal(){document.getElementById('settingsModal').classList.remove('open');for(const el of document.body.children)el.inert=false;if(lastFocus?.isConnected)lastFocus.focus();else document.getElementById('settingsBtn').focus();}
+      function wakeButton(){const b=document.getElementById('wakeLockBtn');b.textContent=wakeLockSentinel?'திரை: இயங்கும்':'திரை';b.setAttribute('aria-pressed',!!wakeLockSentinel);b.classList.toggle('active-pill',!!wakeLockSentinel);}
+      async function requestWake(){if(!('wakeLock' in navigator)){wakeWanted=false;announce('இந்த உலாவியில் திரை அணைவதைத் தடுக்க முடியாது.');return;}try{const sentinel=await navigator.wakeLock.request('screen');wakeLockSentinel=sentinel;sentinel.addEventListener('release',()=>{if(wakeLockSentinel===sentinel)wakeLockSentinel=null;wakeButton();});if(!wakeWanted)await sentinel.release();wakeButton();}catch(e){announce('திரையை விழித்திருக்க வைக்க முடியவில்லை. சாதன அமைப்பைச் சரிபார்க்கவும்.');}}
+      listen('wakeLockBtn',async()=>{wakeWanted=!wakeWanted;if(!wakeWanted){await wakeLockSentinel?.release();wakeLockSentinel=null;wakeButton();}else await requestWake();});
+      document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&wakeWanted&&!wakeLockSentinel)requestWake();});
+      document.querySelectorAll('.sandhya-tab').forEach(b=>b.onclick=()=>{saveState();activeDay=localDay();state.sandhya=b.dataset.sandhya;restoreSession();saveState();renderApp();focusHeading();});
+      listen('freshBtn',()=>{if(!confirm('இந்த ஸந்த்யாவின் இன்றைய முன்னேற்றத்தை அழித்துப் புதிதாகத் தொடங்கவா?'))return;activeDay=localDay();const target=state.japaTarget;Object.assign(state,SESSION_DEFAULT);state.japaTarget=target;state.fullView=false;saveState();renderApp();focusHeading();});
+      listen('resumeBtn',()=>{state.fullView=false;state.completed=false;saveState();renderApp();focusHeading();});
+      listen('fontDecBtn',()=>{state.fontSize=Math.max(16,state.fontSize-1);saveState();renderApp();});listen('fontIncBtn',()=>{state.fontSize=Math.min(28,state.fontSize+1);saveState();renderApp();});
+      listen('viewModeBtn',()=>{state.fullView=!state.fullView;renderApp();focusHeading();});
+      listen('settingsBtn',openSettingsModal);listen('closeSettingsBtn',closeSettingsModal);document.getElementById('settingsModal').onclick=e=>{if(e.target.id==='settingsModal')closeSettingsModal();};
+      document.querySelectorAll('.theme-choice').forEach(b=>b.onclick=()=>{state.theme=b.dataset.themeChoice;saveState();renderApp();document.querySelectorAll('.theme-choice').forEach(x=>{x.classList.toggle('active-pill',x===b);x.setAttribute('aria-pressed',String(x===b));});});
+      for(const k of Object.keys(DEFAULT_PROFILE))document.getElementById(k+'Input').addEventListener('input',updateSettingsPreview);
+      listen('saveSettingsBtn',()=>{state.profile=Object.fromEntries(Object.keys(DEFAULT_PROFILE).map(k=>[k,document.getElementById(k+'Input').value.trim()]));saveState();renderApp();closeSettingsModal();announce('அமைப்புகள் சேமிக்கப்பட்டன.');});
+      document.addEventListener('keydown',e=>{const modal=document.getElementById('settingsModal');if(!modal.classList.contains('open'))return;if(e.key==='Escape'){e.preventDefault();closeSettingsModal();}if(e.key==='Tab'){const els=[...modal.querySelectorAll('button,input,summary')].filter(x=>x.getClientRects().length&&!x.disabled);const first=els[0],last=els.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});
+      listen('prevStepBtn',()=>navigate(-1));listen('nextStepBtn',()=>navigate(1));
+      document.querySelector('.sandhya-tabs').removeAttribute('role');document.querySelector('.sandhya-tabs').setAttribute('aria-label','ஸந்த்யா தேர்வு');
+      renderApp();
+
+    })();
+  </script>
+</body>
+</html>
